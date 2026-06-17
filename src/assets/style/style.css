@@ -1,0 +1,356 @@
+/* ========================================================
+   StackedFlowerCarousel.css
+   Bright floral theme — spring botanical aesthetic
+   ======================================================== */
+
+/* ---- Page wrapper ----------------------------------------- */
+.fc-wrap {
+  --card-bg: #ffffff;
+  --fg:      #f5effa;
+  --muted:   #a596b5;
+
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px 52px;
+
+  /* Dark veil gradient */
+  background: linear-gradient(
+    135deg,
+    #120917 0%,
+    #0c0410 40%,
+    #07020a 100%
+  );
+  color: var(--fg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient blob — top-left, pink */
+.fc-wrap::before {
+  content: '';
+  position: absolute;
+  top: -18%;
+  left: -22%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 155, 195, 0.12) 0%, transparent 68%);
+  pointer-events: none;
+  animation: fc-orb 11s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* Ambient blob — bottom-right, lavender */
+.fc-wrap::after {
+  content: '';
+  position: absolute;
+  bottom: -22%;
+  right: -18%;
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(175, 125, 255, 0.10) 0%, transparent 68%);
+  pointer-events: none;
+  animation: fc-orb 14s ease-in-out infinite alternate-reverse;
+  z-index: 0;
+}
+
+/* All direct children sit above the pseudo-elements */
+.fc-wrap > * { position: relative; z-index: 1; }
+
+
+
+/* ---- Header ----------------------------------------------- */
+.fc-header {
+  text-align: center;
+  margin-bottom: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.fc-eyebrow::before,
+.fc-eyebrow::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.fc-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 6vw, 50px);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.5px;
+
+  /* Brighter gradient text for dark background */
+  background: linear-gradient(135deg, #f3e8ff 0%, #ff8ab6 55%, #fcd34d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* ---- Stage & cards ---------------------------------------- */
+.fc-stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 380px;
+  flex-shrink: 0;
+}
+
+.fc-card {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 360px;
+  height: 240px;
+  border: none;
+  border-radius: 20px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--card-bg);
+  cursor: pointer;
+
+  /* Soft purple-tinted layered shadows */
+  box-shadow:
+    0 2px 6px  rgba(80, 30, 120, 0.10),
+    0 10px 28px rgba(80, 30, 120, 0.18),
+    0 28px 55px -10px rgba(80, 30, 120, 0.14);
+
+  transform:
+    translate(var(--tx, 0px), var(--ty, 0px))
+    rotate(var(--rot, 0deg))
+    scale(var(--scale, 1));
+  filter: brightness(var(--bright, 1));
+
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease,
+    box-shadow 0.45s ease;
+  transition-delay: var(--delay, 0ms);
+  will-change: transform, filter;
+}
+
+/* Front card: accent glow ring */
+.fc-card[aria-current="true"] {
+  cursor: default;
+  box-shadow:
+    0 2px 6px  rgba(80, 30, 120, 0.10),
+    0 14px 36px rgba(80, 30, 120, 0.22),
+    0 32px 65px -10px rgba(80, 30, 120, 0.18),
+    0 0 0 2.5px var(--accent) inset,
+    0 0 22px -2px var(--accent);
+}
+
+.fc-card:not([aria-current="true"]):hover {
+  filter: brightness(1.05);
+  transform:
+    translate(var(--tx, 0px), calc(var(--ty, 0px) - 4px))
+    rotate(var(--rot, 0deg))
+    scale(var(--scale, 1));
+}
+
+.fc-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.fc-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  transition: transform 0.6s ease;
+}
+
+.fc-card[aria-current="true"] .fc-img {
+  transform: scale(1.03);
+}
+
+.fc-card-name {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #1e1222;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(80, 30, 120, 0.15);
+}
+
+
+/* ---- Controls --------------------------------------------- */
+.fc-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.fc-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 239, 250, 0.15);
+  background: rgba(245, 239, 250, 0.04);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+}
+
+.fc-arrow:hover {
+  background: rgba(245, 239, 250, 0.12);
+  border-color: rgba(245, 239, 250, 0.35);
+  transform: scale(1.08);
+}
+
+.fc-arrow:active { transform: scale(0.96); }
+
+.fc-arrow:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.fc-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.fc-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(245, 239, 250, 0.2);
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.fc-dot--active {
+  background: var(--accent);
+  transform: scale(1.35);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.fc-dot:hover:not(.fc-dot--active) {
+  background: rgba(245, 239, 250, 0.45);
+  transform: scale(1.15);
+}
+
+.fc-dot:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+
+/* ---- Caption ---------------------------------------------- */
+.fc-caption {
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+  text-align: center;
+  max-width: 380px;
+  animation: fc-fade-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.fc-caption-name {
+  font-weight: 600;
+  font-style: italic;
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+}
+
+
+/* ---- Footer tagline --------------------------------------- */
+.fc-footer {
+  margin-top: 48px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 239, 250, 0.25);
+  font-weight: 400;
+}
+
+
+/* ---- Keyframes -------------------------------------------- */
+@keyframes fc-orb {
+  from { transform: scale(1)    translate(0,  0); }
+  to   { transform: scale(1.18) translate(4%, 4%); }
+}
+
+@keyframes fc-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fc-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fc-header  { animation: fc-slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1)       both; }
+.fc-stage   { animation: fc-slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.10s both; }
+.fc-controls{ animation: fc-slide-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both; }
+.fc-caption { animation: fc-fade-in  0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+
+
+/* ---- Reduced motion --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .fc-wrap::before,
+  .fc-wrap::after { animation: none; opacity: 0.3; }
+
+  .fc-card,
+  .fc-caption,
+  .fc-header,
+  .fc-stage,
+  .fc-controls,
+  .fc-footer { transition: none; animation: none; }
+}
+
+
+/* ---- Responsive ------------------------------------------- */
+@media (max-width: 520px) {
+  .fc-wrap   { padding: 44px 16px 40px; }
+  .fc-stage  { height: 300px; max-width: 100%; }
+  .fc-card   { width: 290px; height: 194px; }
+  .fc-title  { font-size: 32px; }
+}
